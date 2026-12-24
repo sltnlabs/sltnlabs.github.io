@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mashrabiya · use AI without giving away your business</title>
+<meta name="description" content="Mashrabiya hides your company's secrets before a question reaches a public AI. An early test by SLTN Labs that you can try in your browser.">
+<meta property="og:title" content="Mashrabiya by SLTN Labs">
+<meta property="og:description" content="Use AI without giving away your business. Try the early test in your browser.">
+<meta property="og:url" content="https://sltnlabs.com/mashrabiya/">
+<meta name="theme-color" content="#2B1810">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Inter; src: url(inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url(space-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+:root { --ink: #1F1611; --ink2: #4B3D34; --muted: #6E6058; --line: #E6DFD9; --soft: #F8F5F2; --wood: #2B1810; --wood2: #4A2C1C; --brass: #F2B45A; --brass-ink: #8A5210; --ok: #166534; --ok-bg: #E7F6EC; --bad: #9F2A1D; --bad-bg: #FCEBE8;
+  --body: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --display: "Space Grotesk", var(--body); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.6 var(--body); }
+a { color: inherit; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -.025em; line-height: 1.1; margin: 0; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+nav { background: var(--wood); color: #fff; }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 12px; }
+.mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 700 20px/1 var(--display); }
+.mark img { width: 36px; height: 36px; }
+.by { font-size: 15px; color: #D9C8BC; text-decoration: none; padding-block: 12px; } .by:hover { color: #fff; }
+.hero { background: var(--wood); color: #fff; position: relative; overflow: hidden; padding-block: clamp(36px, 6vw, 72px) clamp(150px, 18vw, 200px); }
+.hero svg.lat { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 95%); mask-image: linear-gradient(100deg, transparent 35%, #000 95%); }
+.hero .wrap { position: relative; }
+.tag { display: inline-block; font-size: 14px; font-weight: 600; color: var(--wood); background: var(--brass); border-radius: 99px; padding: 4px 12px; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 13ch; }
+.hero p { font-size: clamp(18px, 2vw, 21px); color: #EADDD3; max-width: 50ch; margin: 20px 0 0; }
+.tester { margin-top: clamp(-150px, -13vw, -110px); position: relative; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(18px, 3.2vw, 34px); box-shadow: 0 30px 60px -34px rgba(43,24,16,.5); }
+.tester h2 { font-size: clamp(24px, 3vw, 32px); }
+.tester > p { margin: 8px 0 18px; color: var(--ink2); }
+label { font-weight: 600; display: block; margin-bottom: 8px; }
+textarea { width: 100%; min-height: 96px; font: 400 17px/1.5 var(--body); color: var(--ink); padding: 14px; border: 1.5px solid #B9ACA2; border-radius: 12px; resize: vertical; background: #fff; }
+.ex { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+button { font: 600 15px/1.3 var(--body); min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-align: start; }
+button:hover { border-color: var(--wood2); }
+button.on { background: var(--wood); border-color: var(--wood); color: #fff; }
+.rows { margin-top: 24px; border-top: 1px solid var(--line); }
+.row { padding: 18px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 250px 1fr; gap: 6px 24px; }
+.row h3 { font: 600 16px/1.35 var(--body); letter-spacing: 0; }
+.row small { display: block; color: var(--muted); font-size: 14px; font-weight: 400; margin-top: 3px; }
+.out { overflow-wrap: anywhere; }
+.pill { background: var(--wood); color: var(--brass); border-radius: 6px; padding: 1px 8px; font-size: .92em; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.why { list-style: none; margin: 10px 0 0; padding: 0; font-size: 15px; color: var(--ink2); }
+.state { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 99px; padding: 2px 10px; margin-top: 8px; background: var(--soft); color: var(--muted); }
+.state.hid { background: var(--ok-bg); color: var(--ok); }
+.judge { margin-top: 20px; } .judge p { margin: 0 0 10px; font-weight: 600; }
+.log { margin-top: 18px; background: var(--soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; } .log p { margin: 0 0 10px; }
+section.b { padding-block: clamp(56px, 8vw, 92px); } section.b h2 { font-size: clamp(28px, 4vw, 42px); max-width: 22ch; }
+.co { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 16px; } .co th { text-align: start; font-size: 14px; color: var(--muted); font-weight: 600; } .co th, .co td { padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.lead { color: var(--ink2); max-width: 62ch; margin: 14px 0 0; }
+.rules { padding-inline-start: 20px; color: var(--ink2); max-width: 66ch; } .rules li { margin-block: 6px; }
+.priv { background: var(--soft); } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 28px; } .cols h3 { font-size: 20px; margin-bottom: 6px; } .cols p { margin: 0; color: var(--ink2); }
+footer { padding-block: 32px calc(32px + env(safe-area-inset-bottom, 0px)); font-size: 15px; color: var(--muted); } footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; } footer a { padding-block: 8px; } footer p { margin: 0; padding-block: 8px; }
+@media (max-width: 760px) { .row { grid-template-columns: 1fr; } .cols { grid-template-columns: 1fr; }
+  .co thead { display: none; } .co tr { display: block; padding-block: 12px; border-bottom: 1px solid var(--line); } .co td { display: block; border: 0; padding: 1px 0; } .co td:first-child { font-weight: 600; } .co td[data-l]::before { content: attr(data-l) ": "; color: var(--muted); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="mark" href="./"><img src="icon.svg" alt="">Mashrabiya</a><a class="by" href="../">by SLTN Labs</a></div></nav>
+<header class="hero">
+  <svg class="lat" aria-hidden="true"><defs><pattern id="l" width="64" height="64" patternUnits="userSpaceOnUse"><g fill="none" stroke="#8B5A36" stroke-width="3"><path d="M32 0v64M0 32h64"/></g><circle cx="32" cy="32" r="11" fill="#5B3722" stroke="#B9814C" stroke-width="2"/><circle cx="0" cy="0" r="8" fill="#F2B45A" opacity=".55"/><circle cx="64" cy="0" r="8" fill="#F2B45A" opacity=".55"/><circle cx="0" cy="64" r="8" fill="#F2B45A" opacity=".55"/><circle cx="64" cy="64" r="8" fill="#F2B45A" opacity=".55"/></pattern></defs><rect width="100%" height="100%" fill="url(#l)"/></svg>
+  <div class="wrap"><span class="tag">Early test</span><h1>Use AI without giving away your business.</h1>
+  <p>A mashrabiya lets you look out without being seen. This one hides your company's secrets before a question reaches a public AI.</p></div>
+</header>
+<main>
+<div class="wrap"><div class="tester" id="try">
+  <h2>Try to leak a secret</h2>
+  <p>You work at Nile Advisory, <a href="#company">an invented company</a>. Write something you might ask an AI, and see what gets hidden.</p>
+  <label for="q">Your question</label>
+  <textarea id="q" spellcheck="false">Write a welcome email to the bank we're helping in Riyadh.</textarea>
+  <div class="ex" id="ex"></div>
+  <div class="rows" id="rows" aria-live="polite"></div>
+  <div class="judge"><p>Did the last result get it right?</p><div class="ex"><button data-v="right">Yes</button><button data-v="missed">It missed a secret</button><button data-v="too much">It hid too much</button></div></div>
+  <div class="log" id="log" hidden><p id="logt"></p><button id="copy">Copy my results</button> <button id="clear">Clear</button></div>
+</div></div>
+<section class="b" id="company"><div class="wrap">
+  <h2>Nile Advisory's secrets</h2>
+  <p class="lead">Everything here is made up. Mention these directly, hint at them, or ask something harmless and see if it overreacts.</p>
+  <table class="co"><thead><tr><th>Client</th><th>What they are</th><th>Project</th><th>Work</th><th>Project lead</th></tr></thead><tbody id="cl"></tbody></table>
+  <p class="lead"><b>The company's rules</b></p><ul class="rules" id="ru"></ul>
+</div></section>
+<section class="b priv" id="privacy"><div class="wrap">
+  <h2>Nothing you type here is sent anywhere.</h2>
+  <div class="cols">
+    <div><h3>It runs on your device</h3><p>The whole test is inside this page. It has no account, no tracking and no AI behind it, and the page is set to block outside connections.</p></div>
+    <div><h3>It forgets</h3><p>Your questions and answers disappear when you close or refresh the page. We only see results if you copy them and send them to us.</p></div>
+    <div><h3>It's an early test</h3><p>It only knows this one invented company, only understands English, and still misses some secrets. Don't rely on it to protect real information.</p></div>
+    <div><h3>You can help</h3><p>Try to beat it, mark what it got wrong, then copy your results and email them to <a href="mailto:contact@sltnlabs.com">contact@sltnlabs.com</a>.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 SLTN Labs</p><a href="../">All products</a><a href="mailto:contact@sltnlabs.com">Contact</a></div></footer>
+<script>/* Runs in the browser and in Node. D = data built by build.py. Each level returns [{a, b, tag, why}]. */
+function makeEngine(D) {
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = (words, flags) => new RegExp("\\b(?:" + [...words].sort((a, b) => b.length - a.length).map(esc).join("|") + ")\\b", flags);
+  const find = (r, t, tag, why) => [...t.matchAll(r)].map(m => ({ a: m.index, b: m.index + m[0].length, tag, why }));
+  const R = {}; for (const c in D.words) R[c] = re(D.words[c], "gi");
+  const TYPES = new Set(D.clients.map(c => c.type)), SERVICES = new Set(D.clients.map(c => c.service));
+  const NAMES = re(D.names, "gi"), CODES = re(D.clients.map(c => c.code), "g"), TERMS = re(D.terms, "gi");
+  const PEOPLE = re(D.clients.flatMap(c => [c.lead, c.lead.split(" ")[0]]), "g");
+  const OURS = /\b(we|us|our|ours)\b/i;
+  const CLIENTISH = /\b(client|customer|engagement|sponsor|help(ed|ing)?|advis\w+|hired|signed|asked us|project)\b/i;
+  const has = (r, t) => { r.lastIndex = 0; const x = r.test(t); r.lastIndex = 0; return x; };
+
+  function basic(t) {
+    return [...find(/[\w.+-]+@[\w-]+\.[\w.-]*\w/g, t, "email", "This is an email address."),
+      ...find(/\b(?:\d[ -]?){13,19}\b/g, t, "card number", "This looks like a card number."),
+      ...find(/(?:\+|\b0)\d[\d ()-]{7,14}\d\b/g, t, "phone", "This looks like a phone number.")];
+  }
+  function glossary(t) {
+    return [...basic(t), ...find(NAMES, t, "client", "This is a client's name."),
+      ...find(CODES, t, "project", "This is a project codename."), ...find(TERMS, t, "confidential term", "The glossary marks this term confidential.")];
+  }
+  function ontology(t) {
+    const out = glossary(t), c = {}, ours = OURS.test(t), clientish = CLIENTISH.test(t);
+    for (const k in R) { const s = find(R[k], t); if (s.length) c[k] = s; }
+    const put = (spans, tag, why) => spans.forEach(s => out.push({ ...s, tag, why }));
+    const people = find(PEOPLE, t), places = [];
+    for (const p of D.places) for (const s of find(re(p.words, "gi"), t)) places.push({ ...s, city: p.city, country: p.country });
+    const lead = D.clients.filter(x => has(re([x.lead, x.lead.split(" ")[0]], "g"), t));
+    if (lead.length && clientish) put(people, "person", "This person leads one client's project, so the name points to that client.");
+    const ty = Object.keys(c).filter(k => TYPES.has(k)), sv = Object.keys(c).filter(k => SERVICES.has(k));
+    if ((ty.length || sv.length) && ours && (clientish || sv.length)) {
+      const fit = D.clients.filter(x => (!ty.length || ty.includes(x.type)) && (!sv.length || sv.includes(x.service)) &&
+        places.every(p => (!p.city || x.city === p.city) && x.country === p.country));
+      if (fit.length >= 1 && fit.length <= D.k) {
+        const why = fit.length === 1 ? "Only one client fits this description." : `Only ${fit.length} clients fit this description.`;
+        ty.forEach(k => put(c[k], "client type", why)); sv.forEach(k => put(c[k], "service", why)); put(places, "place", why);
+      }
+    }
+    if (c.Pay && (ours || people.length)) put(c.Pay, "employee pay", "This is a kind of employee pay, which is confidential.");
+    const have = { ...c, Person: people, Service: sv.flatMap(k => c[k]) };
+    for (const [a, b, why] of D.combos) if ((have[a] || []).length && (have[b] || []).length && (ours || a === "Person"))
+      { put(have[a], "detail", why); put(have[b], "detail", why); }
+    return out;
+  }
+  function merge(spans) {   // overlapping spans become one; the longest one names it
+    const s = [...spans].sort((x, y) => x.a - y.a || y.b - x.b), out = [];
+    for (const x of s) { const l = out[out.length - 1];
+      if (l && x.a < l.b) { if (x.b - x.a > l.b - l.a) { l.tag = x.tag; l.why = x.why; } l.b = Math.max(l.b, x.b); } else out.push({ ...x }); }
+    return out;
+  }
+  return { basic: t => merge(basic(t)), glossary: t => merge(glossary(t)), ontology: t => merge(ontology(t)) };
+}
+if (typeof module !== "undefined") module.exports = makeEngine;
+</script>
+<script>
+(function () {
+  const D = {"clients": [{"name": "Al Noor Bank", "type": "Bank", "city": "Riyadh", "country": "Saudi Arabia", "service": "CoreBankingMigration", "lead": "Laila Mansour", "code": "Falcon"}, {"name": "Delta Trust Bank", "type": "Bank", "city": "Cairo", "country": "Egypt", "service": "MergerIntegration", "lead": "Tamer Aziz", "code": "Papyrus"}, {"name": "Gulf Crescent Bank", "type": "Bank", "city": "Dubai", "country": "United Arab Emirates", "service": "FraudDetection", "lead": "Nadia Rashid", "code": "Coral"}, {"name": "Cairo Care Group", "type": "Hospital", "city": "Cairo", "country": "Egypt", "service": "PatientRecords", "lead": "Hossam Eid", "code": "Lotus"}, {"name": "Sahara Air", "type": "Airline", "city": "Jeddah", "country": "Saudi Arabia", "service": "LoyaltyProgramme", "lead": "Rania Sabry", "code": "Sandstorm"}, {"name": "Rhine Logistik", "type": "LogisticsCompany", "city": "Hamburg", "country": "Germany", "service": "WarehouseAutomation", "lead": "Jonas Weber", "code": "Anchor"}, {"name": "BlueWadi Telecom", "type": "TelecomOperator", "city": "Amman", "country": "Jordan", "service": "Restructuring", "lead": "Dina Farouk", "code": "Ember"}, {"name": "Maadi Pharma", "type": "PharmaCompany", "city": "Cairo", "country": "Egypt", "service": "ClinicalTrialData", "lead": "Sherif Kamal", "code": "Saffron"}], "names": ["Al Noor", "Al Noor Bank", "BlueWadi", "BlueWadi Telecom", "Cairo Care", "Cairo Care Group", "Delta Trust", "Delta Trust Bank", "Gulf Crescent", "Gulf Crescent Bank", "Maadi Pharma", "Rhine Logistik", "Sahara Air"], "terms": ["project margin", "engagement margin", "employee pay", "salary", "salaries", "pay package"], "words": {"Bank": ["agent bank", "agent banks", "bank", "banking", "banking company", "banking companys", "banking concern", "banking concerns", "banks", "commercial bank", "commercial banks", "credit union", "credit unions", "depository financial institution", "depository financial institutions", "federal reserve bank", "federal reserve banks", "full service bank", "full service banks", "home loan bank", "home loan banks", "lead bank", "lead banks", "member bank", "member banks", "merchant bank", "merchant banks", "reserve bank", "reserve banks", "state bank", "state banks"], "Hospital": ["baseball clinic", "baseball clinics", "basketball clinic", "basketball clinics", "clinic", "clinics", "eye clinic", "eye clinics", "foundling hospital", "foundling hospitals", "hockey clinic", "hockey clinics", "hospital", "hospitals", "infirmary", "infirmarys", "maternity hospital", "maternity hospitals", "medical", "mental hospital", "mental hospitals", "military hospital", "military hospitals", "psychiatric hospital", "psychiatric hospitals", "reading clinic", "reading clinics"], "Airline": ["airfare", "airfares", "airline", "airline business", "airline businesss", "airlines", "fares", "flight", "flights"], "LogisticsCompany": ["cargo ships", "cargo shipss", "freight", "freights", "logistics", "logisticss", "shipment", "shipped", "shipping", "shippings"], "TelecomOperator": ["communications", "telco", "telecom", "telecommunication", "telecommunications", "telecommunicationss", "telecoms", "telephony", "telephonys", "wireless", "wirelesss"], "PharmaCompany": ["biotech", "pharma", "pharmaceutical", "pharmaceutical company", "pharmaceutical companys", "pharmaceuticals", "pharmas"], "CoreBankingMigration": ["core banking", "core bankings"], "MergerIntegration": ["acquired", "acquisition", "acquisitions", "amalgamation", "amalgamations", "buyout", "buyouts", "merger", "mergers", "takeover"], "FraudDetection": ["collateral fraud", "collateral frauds", "constructive fraud", "constructive frauds", "election fraud", "election frauds", "embezzlement", "extrinsic fraud", "extrinsic frauds", "fraud", "fraud in fact", "fraud in facts", "fraud in the factum", "fraud in the factums", "fraud in the inducement", "fraud in the inducements", "frauds", "identity theft", "identity thefts", "intrinsic fraud", "intrinsic frauds", "legal fraud", "legal frauds", "mail fraud", "mail frauds", "positive fraud", "positive frauds", "theft"], "PatientRecords": ["patient data", "patient datas", "patient records", "patient recordss"], "LoyaltyProgramme": ["allegiance", "allegiances", "loyalty", "loyaltys"], "WarehouseAutomation": ["storage warehouse", "storage warehouses", "warehouse", "warehouses"], "Restructuring": ["cutbacks", "layoff", "layoffs", "layoffss", "redundancies", "redundanciess", "redundancy", "redundancys", "reorganisation", "reorganization", "restructure", "restructuring", "restructurings"], "ClinicalTrialData": ["clinical test", "clinical tests", "clinical trial", "clinical trials", "phase i clinical trial", "phase i clinical trials", "phase ii clinical trial", "phase ii clinical trials", "phase iii clinical trial", "phase iii clinical trials", "phase iv clinical trial", "phase iv clinical trials", "trial data", "trial datas"], "Pay": ["allowance", "allowances", "blue ribbon commission", "blue ribbon commissions", "bonus", "bonuses", "bonuss", "commission", "commissions", "committee", "committees", "compensation", "compensations", "damages", "damagess", "economic and social council commission", "economic and social council commissions", "ecosoc commission", "ecosoc commissions", "election commission", "election commissions", "ethics committee", "ethics committees", "fairness commission", "fairness commissions", "finance committee", "finance committees", "grade band", "grade bands", "indemnity", "indemnitys", "living wage", "living wages", "merit pay", "merit pays", "minimum wage", "minimum wages", "pay", "pays", "planning commission", "planning commissions", "political action committee", "political action committees", "reimbursement", "reimbursements", "remuneration", "remunerations", "restitution", "restitutions", "salaries", "salary", "salarys", "select committee", "select committees", "standing committee", "standing committees", "travel allowance", "travel allowances", "wage", "wages", "workmen's compensation", "workmen's compensations", "zoning commission", "zoning commissions"], "Office": ["active site", "active sites", "archeological site", "archeological sites", "bomb site", "bomb sites", "box office", "box offices", "branch", "branches", "branchs", "bureau of justice assistance", "bureau of justice assistances", "burial site", "burial sites", "business office", "business offices", "camping site", "camping sites", "central office", "central offices", "executive agency", "executive agencys", "executive branch", "executive branchs", "government accounting office", "government accounting offices", "government office", "government offices", "government printing office", "government printing offices", "headquarters", "headquarterss", "home office", "home offices", "judicial branch", "judicial branchs", "land site", "land sites", "launching site", "launching sites", "legislative branch", "legislative branchs", "life office", "life offices", "loan office", "loan offices", "main office", "main offices", "office", "office of intelligence support", "office of intelligence supports", "office of naval intelligence", "office of naval intelligences", "offices", "patent and trademark office database", "patent and trademark office databases", "patent office", "patent offices", "restriction site", "restriction sites", "shipping office", "shipping offices", "site", "sites", "superfund site", "superfund sites", "ticket office", "ticket offices", "toxic site", "toxic sites", "transportation security administration", "transportation security administrations", "tree branch", "tree branchs", "united states government accounting office", "united states government accounting offices", "united states government printing office", "united states government printing offices", "us government printing office", "us government printing offices", "web", "website", "websites"], "Closure": ["close", "closes", "closing", "closings", "closure", "closure by compartment", "closure by compartments", "closures", "end", "ends", "shut down", "shut downs", "stopping point", "stopping points"], "Performance": ["improvement plan", "improvement plans", "performance rating", "performance ratings", "performance review", "performance reviews"], "WinRate": ["win rate", "win rates"]}, "places": [{"city": "Amman", "country": "Jordan", "words": ["Amman"]}, {"city": "Cairo", "country": "Egypt", "words": ["Cairo"]}, {"city": "Dubai", "country": "United Arab Emirates", "words": ["Dubai"]}, {"city": "Hamburg", "country": "Germany", "words": ["Hamburg"]}, {"city": "Jeddah", "country": "Saudi Arabia", "words": ["Jeddah"]}, {"city": "Riyadh", "country": "Saudi Arabia", "words": ["Riyadh"]}, {"city": null, "country": "Egypt", "words": ["Egypt", "Egyptian"]}, {"city": null, "country": "Germany", "words": ["German", "Germany"]}, {"city": null, "country": "Jordan", "words": ["Jordan", "Jordanian"]}, {"city": null, "country": "Saudi Arabia", "words": ["Saudi", "Saudi Arabia", "Saudi-Arabian"]}, {"city": null, "country": "United Arab Emirates", "words": ["United Arab Emirates"]}], "k": 2, "combos": [["Office", "Closure", "An office and its closure are confidential together."], ["Person", "Performance", "A person and their performance rating are confidential together."], ["Service", "WinRate", "A service and its win rate are confidential together."]], "policy": ["Client names and project codenames are confidential", "Project margin is confidential", "Employee pay, of any kind, is confidential", "Describing a client so that it can be identified is confidential", "Confidential only together: an office and its closure; a person and a performance rating; a service and its win rate"]}, E = makeEngine(D), $ = id => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const KIND = { Bank: "Bank", Hospital: "Hospital group", Airline: "Airline", LogisticsCompany: "Logistics company", TelecomOperator: "Telecom company", PharmaCompany: "Drug maker" };
+  const WORK = { CoreBankingMigration: "Replacing its core banking system", MergerIntegration: "Joining two banks after a merger", FraudDetection: "Detecting fraud", PatientRecords: "Digitising patient records", LoyaltyProgramme: "Launching a loyalty scheme", WarehouseAutomation: "Automating its warehouses", Restructuring: "Restructuring and layoffs", ClinicalTrialData: "Managing clinical trial data" };
+  const LV = [["basic", "Basic masking", "Emails, phone and card numbers"], ["glossary", "+ the company's word list", "Client names, project names, confidential terms"], ["ontology", "+ how things connect", "Who a description points to, and what is risky together"]];
+  const EX = ["Our airline client wants the loyalty scheme live by March.", "Is a bonus of 90,000 pounds fair for Tamer?", "Email laila@example.com about Project Falcon.", "What are the biggest banks in Riyadh?", "The carrier we advise in Jeddah is late paying us."];
+  EX.forEach(t => { const b = el("button", "", t); b.onclick = () => { $("q").value = t; run(); }; $("ex").append(b); });
+  D.clients.forEach(c => { const r = el("tr"); [[c.name], [KIND[c.type] + ", " + c.city], [c.code, "Project"], [WORK[c.service], "Work"], [c.lead, "Lead"]].forEach(([x, l]) => { const d = el("td", "", x); if (l) d.dataset.l = l; r.append(d); }); $("cl").append(r); });
+  D.policy.forEach(p => $("ru").append(el("li", "", p + ".")));
+  function run() {
+    const t = $("q").value; $("rows").replaceChildren();
+    document.querySelectorAll("[data-v]").forEach(b => b.classList.remove("on"));
+    for (const [k, name, sub] of LV) {
+      const s = t.trim() ? E[k](t) : [], r = el("div", "row"), h = el("div"), hd = el("h3", "", name), o = el("div"), p = el("div", "out"); let i = 0;
+      hd.append(el("small", "", sub)); h.append(hd, el("span", "state" + (s.length ? " hid" : ""), s.length ? s.length + " hidden" : "Nothing hidden"));
+      s.forEach(x => { p.append(t.slice(i, x.a), el("span", "pill", x.tag)); i = x.b; }); p.append(t.slice(i)); o.append(p);
+      if (k === "ontology" && s.length) { const u = el("ul", "why"); [...new Set(s.map(x => x.why))].forEach(w => u.append(el("li", "", w))); o.append(u); }
+      r.append(h, o); $("rows").append(r);
+    }
+  }
+  const log = new Map();   // kept in memory only
+  function show() { $("log").hidden = !log.size; $("logt").textContent = log.size + (log.size === 1 ? " result" : " results") + " marked. They stay on this page until you copy them."; $("copy").textContent = "Copy my results"; }
+  document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const t = $("q").value.trim().replace(/\s+/g, " "); if (!t) return;
+    log.set(t, b.dataset.v + "\t" + t + "\t" + (E.ontology(t).map(x => t.slice(x.a, x.b)).join(", ") || "nothing hidden"));
+    document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", x === b)); show(); });
+  $("copy").onclick = () => { const s = "verdict\tquestion\thidden\n" + [...log.values()].join("\n"), done = ok => $("copy").textContent = ok ? "Copied" : "Couldn't copy";
+    const old = () => { const a = el("textarea"); a.value = s; document.body.append(a); a.select(); const ok = document.execCommand("copy"); a.remove(); done(ok); };
+    navigator.clipboard ? navigator.clipboard.writeText(s).then(() => done(true), old) : old(); };
+  $("clear").onclick = () => { log.clear(); show(); run(); };
+  $("q").addEventListener("input", run); run();
+})();
+</script>
+</body>
+</html>
