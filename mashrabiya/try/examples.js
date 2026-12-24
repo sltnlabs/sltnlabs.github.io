@@ -1,7 +1,7 @@
 /* Questions for the Pagila demo, with plans written by hand. The page uses the plans only where no AI is available. */
 const PAGILA_TODAY = "2026-07-31";   // the data ends in July 2026, so the demo treats this as today
 const PAGILA_DEFINITIONS = [
-  { name: "Active customer", also: ["العميل النشط", "regular customer"], meaning: "A customer who rented at least one film in the last 90 days.", record: "Customer", where: [{ op: "has", record: "Rental", link: "customer", where: [{ path: "date", op: ">=", value: "today-90" }] }] },
+  { name: "Active customer", also: ["العميل النشط", "العملاء النشطين", "العملاء النشطون", "regular customer"], meaning: "A customer who rented at least one film in the last 90 days.", record: "Customer", where: [{ op: "has", record: "Rental", link: "customer", where: [{ path: "date", op: ">=", value: "today-90" }] }] },
   { name: "Late return", also: ["الإرجاع المتأخر"], meaning: "A rental that was brought back after more days than the film may be kept.", record: "Rental", where: [{ path: "returnDate - date", op: ">", value: { path: "inventory.film.rentalDuration" } }] },
   { name: "Late return rate", also: ["نسبة الإرجاع المتأخر"], meaning: "Late returns as a percentage of all rentals that were brought back.", record: "Rental", agg: "count", path: "*", where: [{ op: "is", definition: "Late return" }], per: { agg: "count", path: "*", where: [{ path: "returnDate", op: "not empty" }] }, percent: true }
 ];
