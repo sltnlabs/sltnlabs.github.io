@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SLTN Labs · software products, designed, built and run</title>
-<meta name="description" content="SLTN Labs makes simple, useful apps. Home of Sinova Dental, dental clinic software for Egypt, and Rookie Star, basketball stats for parents.">
+<meta name="description" content="SLTN Labs makes simple, useful apps. Home of Sinova Dental, dental clinic software for Egypt, Rookie Star, basketball stats for parents, and Mashrabiya, an early test that keeps company secrets out of AI.">
 <meta property="og:title" content="SLTN Labs">
-<meta property="og:description" content="We design, build and run software products. Home of Sinova Dental and Rookie Star.">
+<meta property="og:description" content="We design, build and run software products. Home of Sinova Dental, Rookie Star and Mashrabiya.">
 <meta property="og:url" content="https://sltnlabs.com/">
 <meta name="theme-color" content="#0F1B2D">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -67,6 +67,7 @@ nav.top .wrap { display: flex; align-items: center; justify-content: space-betwe
 .pcard p { margin: 2px 0 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
 .pcard .st { margin-left: auto; flex: none; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
 .st.live { background: #E7F6EC; color: #166534; }
+.st.test { background: #FBEBD0; color: #7A450B; }
 .pcard.next { border-style: dashed; box-shadow: none; color: var(--muted); }
 .pcard.next .plus { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: var(--soft); font-size: 28px; color: #9AA6B8; flex: none; }
 @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
@@ -99,7 +100,13 @@ section.block { padding-block: clamp(72px, 10vw, 120px); }
 .p-rs .art .ph { width: 160px; border-radius: 26px 26px 0 0; background: #0F1B2D; padding: 7px 7px 0; }
 .p-rs .art .ph img { border-radius: 20px 20px 0 0; }
 .p-rs .art .ph:last-child { margin-top: 36px; }
-@media (max-width: 900px) { .products { grid-template-columns: 1fr; } }
+.p-ms { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+.p-ms .art { margin: 0; height: auto; min-height: 300px; align-items: center; padding-block: 36px; background: #2B1810 radial-gradient(circle at 32px 32px, #5B3722 10px, transparent 11px) 0 0 / 64px 64px; }
+.p-ms .say { background: #fff; border-radius: 16px; padding: 20px 22px; width: 100%; max-width: 420px; font-size: 17px; line-height: 1.7; box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); }
+.p-ms .say small { display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
+.p-ms .say p { color: var(--ink); } .p-ms .say p + small { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.p-ms .say b { background: #2B1810; color: #F2B45A; border-radius: 6px; padding: 1px 8px; font-size: 15px; font-weight: 600; }
+@media (max-width: 900px) { .products, .p-ms { grid-template-columns: 1fr; } }
 
 /* approach */
 .approach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: #fff; }
@@ -157,7 +164,7 @@ footer { border-top: 1px solid var(--line); margin-top: clamp(72px, 10vw, 120px)
     <div>
       <p class="eyebrow">Made in Egypt</p>
       <h1>Simple apps for <span>real everyday work.</span></h1>
-      <p class="lede">We make apps that save people time: one for dental clinics, one for basketball parents. Easy to start, in your language, and careful with your data.</p>
+      <p class="lede">We make apps that save people time, for dental clinics and basketball parents, and we’re testing one for companies that use AI. Easy to start, in your language, and careful with your data.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#products">See our products
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -167,6 +174,7 @@ footer { border-top: 1px solid var(--line); margin-top: clamp(72px, 10vw, 120px)
     <div class="portfolio" aria-label="Our products">
       <a class="pcard" href="sinova/"><img src="sinova/brand/app-icon-1024.png" width="56" height="56" alt=""><div><h3>Sinova Dental</h3><p>For dental clinics in Egypt · phone and computer</p></div><span class="st live">Live</span></a>
       <a class="pcard" href="rookie-star/"><img src="rookie-track/icon.png" width="56" height="56" alt=""><div><h3>Rookie Star</h3><p>Basketball stats for parents · iPhone</p></div><span class="st live">Live</span></a>
+      <a class="pcard" href="mashrabiya/"><img src="mashrabiya/icon.svg" width="56" height="56" alt=""><div><h3>Mashrabiya</h3><p>Keeps company secrets out of AI · browser</p></div><span class="st test">Early test</span></a>
     </div>
   </div>
 </header>
@@ -202,6 +210,16 @@ footer { border-top: 1px solid var(--line); margin-top: clamp(72px, 10vw, 120px)
           <div class="ph"><img src="rookie-star/shots/chart.webp" width="585" height="1266" alt="" loading="lazy"></div>
         </div>
       </article>
+      <article class="product p-ms reveal">
+        <div class="txt">
+          <div class="top"><img src="mashrabiya/icon.svg" width="44" height="44" alt=""><div><b>Mashrabiya</b><div class="kind">For companies using AI · Early test</div></div></div>
+          <h3>Use AI without giving away your business.</h3>
+          <p>It hides client names, project details and other company secrets before a question reaches a public AI, even when you only hint at them. Try to beat it with an invented company.</p>
+          <div class="facts"><span>Early test</span><span>Runs in your browser</span><span>Nothing you type is sent</span></div>
+          <a class="go" href="mashrabiya/">Try Mashrabiya →</a>
+        </div>
+        <div class="art" aria-hidden="true"><div class="say"><small>You write</small><p>Write a welcome email to the bank we’re helping in Riyadh.</p><small>The AI would see</small><p>Write a welcome email to the <b>client type</b> we’re helping in <b>place</b>.</p></div></div>
+      </article>
     </div>
   </div>
 </section>
@@ -212,7 +230,7 @@ footer { border-top: 1px solid var(--line); margin-top: clamp(72px, 10vw, 120px)
       <div>
         <p class="eyebrow">Contact</p>
         <h2>Questions or ideas?</h2>
-        <p>Whether you run a clinic, coach a team or just tried one of our apps, we'd like to hear from you.</p>
+        <p>Whether you run a clinic, coach a team, use AI at work or just tried one of our apps, we'd like to hear from you.</p>
       </div>
       <div class="ctas">
         <a class="btn btn-light" href="mailto:contact@sltnlabs.com">Email us</a>
@@ -228,8 +246,8 @@ footer { border-top: 1px solid var(--line); margin-top: clamp(72px, 10vw, 120px)
         <a class="mark" href="./" aria-label="SLTN Labs home"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F1B2D"/><path d="M27.5 22.6 C 25.7 21.1, 23.6 20.2, 21.1 20.2 C 17.6 20.2, 15.2 22.1, 15.2 24.9 C 15.2 31.2, 28.6 28.5, 28.6 35.1 C 28.6 38.1, 26 40, 22.1 40 C 19.1 40, 16.4 39, 14.4 37.2" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34.5 20.4 V39.6 H45" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="37.5" r="3.6" fill="#F97316"/></svg>SLTN <small>Labs</small></a>
         <p class="about">Simple, useful apps, made in Egypt.</p>
       </div>
-      <div><h4>Products</h4><ul><li><a href="sinova/">Sinova Dental</a></li><li><a href="rookie-star/">Rookie Star</a></li></ul></div>
-      <div><h4>Company</h4><ul><li><a href="mailto:contact@sltnlabs.com">Contact</a></li><li><a href="sinova/privacy.html">Sinova Dental privacy</a></li><li><a href="rookie-track/privacy.html">Rookie Star privacy</a></li></ul></div>
+      <div><h4>Products</h4><ul><li><a href="sinova/">Sinova Dental</a></li><li><a href="rookie-star/">Rookie Star</a></li><li><a href="mashrabiya/">Mashrabiya</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="mailto:contact@sltnlabs.com">Contact</a></li><li><a href="sinova/privacy.html">Sinova Dental privacy</a></li><li><a href="rookie-track/privacy.html">Rookie Star privacy</a></li><li><a href="mashrabiya/#privacy">Mashrabiya privacy</a></li></ul></div>
     </div>
     <p class="legal">© 2026 SLTN Labs</p>
   </div>
