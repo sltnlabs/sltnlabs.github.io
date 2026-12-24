@@ -7,14 +7,14 @@ function makeDraft(schema) {
   const PRE = /^(tbl|tb|t|dim|fact|fct|vw|mst|master|trn|app|dbo|sys)$/, POST = /^(tbl|mst|master|mstr|hdr|header|info|data)$/;
   const full = ws => ws.flatMap(w => (AB[w] || w).split(" ")), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const TECH = /(^|_)(log|logs|audit|tmp|temp|bak|backup|stg|staging|migration|migrations|session|sessions|queue|cache|__\w+)(_|$)|^(schema_|django_|aspnet|sys)/i, META = /^(created|updated|modified|deleted|inserted|changed|last_?mod\w*|last_?upd\w*|rowversion|row_version|row_guid|is_deleted|etl)(_?(at|on|by|dt|date|time|user|ts))?$|^(version|etl_\w+)$/i;
-  const BLOB = /tsvector|bytea|blob|binary|image|vector|uuid|uniqueidentifier|rowversion|geometry|geography/i;   // nothing a person would ask about
+  const BLOB = /tsvector|bytea|blob|binary|image|vector|uuid|uniqueidentifier|rowversion|geometry|geography|hierarchyid|\bxml\b|sql_variant/i;   // nothing a person would ask about
   const WHO = /^(customer|client|person|people|employee|staff|tenant|patient|supplier|vendor|user|contact|member|student|teacher|actor|driver|doctor|physician|nurse|agent|owner|visitor|guest|candidate|applicant|beneficiary|guardian|parent|child|passenger|citizen|resident|donor|provider|artist|manager)$/;
   const sens = (ws, cm, ent) => { const s = " " + ws.join(" ") + " ", idc = /^(id|key)$/.test(ws[ws.length - 1]), who = ent.some(w => WHO.test(w)) || ws.some(w => WHO.test(w));
     if (/ (national id|residency|iqama|passport|iban|card number|salary|wage|bonus|medical|diagnosis|password|religion|nationality|gender|sex|race|ethnicity|birth|birthdate|disability|biometric) /.test(s) || / (id|identity|social security) (number|card) /.test(s) || /هوية|إقامة|راتب|جواز/.test(cm)) return "secret"; if (idc) return "open";
     if (ent.some(w => /^(pay|payroll|salary|wage)$/.test(w)) && / (rate|amount|value|total|net|gross) /.test(s)) return "secret";
     if (/ (phone|mobile|email|fax|whatsapp|username|login) |^ user name $/.test(s) && !/ (type|promotion|status) /.test(s)) return "personal"; if (/ (first|last|middle|full|family|given|maiden|contact|nick) name /.test(s) || (/ name /.test(s) && who && !/ (type|style|file) /.test(s))) return "personal"; if (/ address ?\d? /.test(s) && !/ (type|ip) /.test(s)) return "personal";
     if (/ (amount|price|cost|rent|balance|margin|discount|fee|total|deposit|VAT|budget|revenue) /.test(s)) return "confidential"; return "open"; };
-  const kind = t => /int|dec|num|float|real|double|money/.test(t) ? "number" : /date|time/.test(t) ? "date" : /bool|bit/.test(t) ? "yes/no" : "text";
+  const kind = t => /\b(big|small|tiny|medium)?(int|serial)(eger|\d)?\b|dec|num|float|real|double|money/i.test(t) ? "number" : /date|timestamp/i.test(t) ? "date" : /bool|bit/.test(t) ? "yes/no" : "text";
   const ents = {}, used = new Set(), rows = [], links = [], skipped = [], codes = {}, joins = [], ask = [];
   const base = t => { let w = words(t.name); while (w.length > 1 && PRE.test(w[0])) w = w.slice(1); while (w.length > 1 && POST.test(w[w.length - 1])) w = w.slice(0, -1); w = full(w); w[w.length - 1] = one(w[w.length - 1]); return w; };
   const plain = t => { const w = full(words(t.name)); w[w.length - 1] = one(w[w.length - 1]); return w; }, seenBase = {}; for (const t of schema.tables) { const k = base(t).join(" "); seenBase[k] = (seenBase[k] || 0) + 1; }
@@ -47,7 +47,7 @@ function makeDraft(schema) {
   const SYN = { customer: "client, زبون", client: "customer, زبون", employee: "staff member, عامل", staff: "employee, موظف", supplier: "vendor", vendor: "supplier", tenant: "renter, lessee", film: "movie, فيلم", category: "genre, تصنيف", rental: "hire, تأجير", store: "shop, branch, متجر", invoice: "bill", order: "purchase", patient: "مريض", product: "item, سلعة", country: "دولة", city: "town, مدينة", language: "لغة", actor: "cast member, ممثل", inventory: "copy, stock, مخزون" };
   for (const r of rows) r.also = SYN[r.term.toLowerCase()] || "";
   if (schema.partitions) skipped.push({ table: schema.partitions + " partitions", why: "Parts of a bigger table" });
-  return { rows, links, skipped: skipped.concat(Object.values(codes).map(t => ({ table: t.name, why: "List of codes" }))), ask: [...new Set(ask)], keys: Object.fromEntries(EL.map(e => [e.id, e.key])) };
+  return { rows, links, skipped: skipped.concat(Object.values(codes).map(t => ({ table: t.name, why: "List of codes" }))), ask: [...new Set(ask)], keys: Object.fromEntries(EL.map(e => [e.id, e.key])), tables: Object.fromEntries(schema.tables.filter(t => t.schema).map(t => [t.name, { schema: t.schema, name: t.real || t.name }])) };
 }
 /* The approved result, in the same shape the chat uses. */
 function buildMap(d) {
