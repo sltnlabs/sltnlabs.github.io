@@ -7,7 +7,7 @@ RECORDS
 ${view}
 ${others.length ? "\nALREADY DEFINED\n" + others.map(d => `${d.name} (${d.agg ? "measure" : "condition"} on ${d.record}): ${d.meaning}`).join("\n") + "\n" : ""}
 Reply with one JSON object only. For a condition, which is something a record is or isn't:
-{"name": "Active customer", "ar": the usual Arabic business term, "also": [other names people use for it, English or Arabic], "meaning": "one plain sentence that says exactly what counts", "record": the record it describes, "where": [conditions]}
+{"name": "Active customer", "ar": the usual Arabic business term, "also": [other names people use for it, English or Arabic, with the Arabic plural forms], "meaning": "one plain sentence that says exactly what counts", "record": the record it describes, "where": [conditions]}
 For a measure, which is a number:
 {"name", "ar", "also", "meaning", "record": the record that is totalled, "agg": "sum"|"avg"|"count"|"min"|"max", "path": field or "*" for a count, "where": [optional conditions], "per": optional {"agg", "path", "where"} to divide by, "percent": true for a percentage}
 Conditions:
